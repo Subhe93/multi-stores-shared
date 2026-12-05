@@ -2,7 +2,7 @@
   "name": "@multi-stores/core",
   "version": "1.0.0",
   "private": true,
-  "description": "Pure modules shared by multi-stores-api, -web and -dashboard (personalization rules + evaluator, designer renderer, WordPress-compatible slugs, Swedish identity numbers, store link references). See ../../docs/SHARED-PACKAGE.md.",
+  "description": "Pure modules shared by multi-stores-api, -web and -dashboard (personalization rules + evaluator, designer renderer, WordPress-compatible slugs, Swedish identity numbers, store link references, rich-content markup contract). See ../../docs/SHARED-PACKAGE.md.",
   "license": "UNLICENSED",
   "sideEffects": false,
   "exports": {
@@ -35,6 +35,11 @@
       "types": "./dist/types/link-ref/index.d.ts",
       "import": "./dist/esm/link-ref/index.js",
       "require": "./dist/cjs/link-ref/index.js"
+    },
+    "./rich-content": {
+      "types": "./dist/types/rich-content/index.d.ts",
+      "import": "./dist/esm/rich-content/index.js",
+      "require": "./dist/cjs/rich-content/index.js"
     },
     "./slug": {
       "types": "./dist/types/slug/index.d.ts",
