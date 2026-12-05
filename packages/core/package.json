@@ -36,6 +36,11 @@
       "import": "./dist/esm/link-ref/index.js",
       "require": "./dist/cjs/link-ref/index.js"
     },
+    "./product-content": {
+      "types": "./dist/types/product-content/index.d.ts",
+      "import": "./dist/esm/product-content/index.js",
+      "require": "./dist/cjs/product-content/index.js"
+    },
     "./rich-content": {
       "types": "./dist/types/rich-content/index.d.ts",
       "import": "./dist/esm/rich-content/index.js",
