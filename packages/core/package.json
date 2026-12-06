@@ -6,6 +6,11 @@
   "license": "UNLICENSED",
   "sideEffects": false,
   "exports": {
+    "./ab-testing": {
+      "types": "./dist/types/ab-testing/index.d.ts",
+      "import": "./dist/esm/ab-testing/index.js",
+      "require": "./dist/cjs/ab-testing/index.js"
+    },
     "./designer": {
       "types": "./dist/types/designer/design-renderer.d.ts",
       "import": "./dist/esm/designer/design-renderer.js",

@@ -20,6 +20,7 @@ dependencies, not a workspace).
 | `@multi-stores/core/se-id` | `src/se-id/` Swedish identity numbers: `luhnValid`, `normalizeSwedishOrgNumber`, `parsePersonnummer`, `isValidPersonnummer` (personnummer / samordningsnummer, 10 or 12 digits, calendar date, Luhn; no clock). Used by the personalization rule `validation_rules.format = 'personnummer'` (`CUSTOM_FIELD_INVALID_PERSONNUMMER`) | api (trader details), rules (all apps) |
 | `@multi-stores/core/link-ref` | `src/link-ref/` M165 store link references: `parseStoreLinkRef`, `isStoreLinkRef`, `formatProductRef`, `PRODUCT_REF_RE` (`product:<uuid>[?query][#hash]`; `collection:` / `page:` reserved) | api (sanitiser), web (resolver), dashboard (link field) |
 | `@multi-stores/core/rich-content` | `src/rich-content/` M176 rich-content markup contract: `rte-*` class names, align / size presets and their class readers and writers, `parseEmbedUrl` / `buildEmbedUrl` / `normalizeEmbedUrl` (YouTube nocookie and Vimeo player URLs, privacy hash kept), `RTE_EMBED_POSTER_RE`, `isRteUploadPath`, `hasRichMedia`, `hasRichContent` | api (sanitiser, translations), web (RichHtml), dashboard (editor) |
+| `@multi-stores/core/ab-testing` | `src/ab-testing/` M181 A/B experiments: `abBucket` / `abVariant` and the same function as source text (`AB_BUCKET_JS`, embedded in the storefront head script), `AB_BOT_UA_SOURCE` / `abIsBotUserAgent`, `AB_VID_RE`, limits (`AB_CODE_MAX_BYTES`, `AB_MAX_PRODUCTS`, `AB_MIN_DAYS`, `AB_MIN_VISITORS_PER_VARIANT`), `validateAbCode` / `extractAbTargets` / `abCodeWarnings` / `abSectionSelector`, `abRate`, `abEnoughData`, `abProbabilityBBeatsA` (closed-form Beta-Binomial) | api (variant, code checks, results), web (head script, helper), dashboard (form warnings) |
 | `@multi-stores/core/fixtures/slug.wp-vectors.json` | the 92 vectors produced by real WP PHP | package `test/slug.test.mjs` |
 | `@multi-stores/core/fixtures/personalization.vectors.json` | M4.0 rule vectors | api `rules.spec.ts`, web `rules.spec.ts` |
 | `@multi-stores/core/fixtures/personalization-cases.json` | M4.1 evaluator cases | api `evaluator.spec.ts`, web `evaluator.spec.ts` |
@@ -41,7 +42,7 @@ packages/core/
   dist/types/          declarations -> "types" condition
   scripts/build.mjs    regenerates src/designer/renderer-hash.ts, then tsc twice
   scripts/check.mjs    dist == fresh build, hash pinned, no copies in the sibling apps
-  test/*.test.mjs      node:test suites run against dist (slug, se-id, link-ref, rich-content)
+  test/*.test.mjs      node:test suites run against dist (slug, se-id, link-ref, rich-content, ab-testing)
   tools/check-no-copies.mjs
 ```
 
