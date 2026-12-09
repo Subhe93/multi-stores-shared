@@ -46,6 +46,11 @@
       "import": "./dist/esm/product-content/index.js",
       "require": "./dist/cjs/product-content/index.js"
     },
+    "./quote-bands": {
+      "types": "./dist/types/quote-bands/index.d.ts",
+      "import": "./dist/esm/quote-bands/index.js",
+      "require": "./dist/cjs/quote-bands/index.js"
+    },
     "./rich-content": {
       "types": "./dist/types/rich-content/index.d.ts",
       "import": "./dist/esm/rich-content/index.js",

@@ -1,0 +1,217 @@
+{
+  "_comment": "Parity vectors of @multi-stores/core/quote-bands (Namez Business phase 7). Expected numbers are worked out by hand, not produced by the function. Read by the shared test, by the API (bandResolverFrom + priceQuote) and by the storefront (grid summary). A case with `otherPieces` is a product-page case: the API prices whole baskets and skips it.",
+  "tiers": {
+    "default": [
+      { "min": 1, "max": 7, "pct": 0 },
+      { "min": 8, "max": 23, "pct": 10 },
+      { "min": 24, "max": 71, "pct": 20 },
+      { "min": 72, "max": 143, "pct": 25 },
+      { "min": 144, "max": 0, "pct": 30 }
+    ],
+    "none": [],
+    "half_percent": [
+      { "min": 1, "max": 9, "pct": 0 },
+      { "min": 10, "max": 0, "pct": 0.5 }
+    ]
+  },
+  "cases": [
+    {
+      "name": "SEK, 7 pieces: first band, 0 %, price unchanged",
+      "currency": "SEK", "scope": "basket", "tiers": "default",
+      "lines": [{ "key": "v1", "group": "p1", "quantity": 7, "listPrice": 70 }],
+      "expected": {
+        "lines": [{ "key": "v1", "listPrice": 70, "pieces": 7, "tierIndex": 0, "pct": 0, "label": "1-7", "unitPrice": 70, "lineTotal": 490 }],
+        "totalPieces": 7, "total": 490
+      }
+    },
+    {
+      "name": "SEK, 8 pieces: 10 %, 70 -> 63",
+      "currency": "SEK", "scope": "basket", "tiers": "default",
+      "lines": [{ "key": "v1", "group": "p1", "quantity": 8, "listPrice": 70 }],
+      "expected": {
+        "lines": [{ "key": "v1", "listPrice": 70, "pieces": 8, "tierIndex": 1, "pct": 10, "label": "8-23", "unitPrice": 63, "lineTotal": 504 }],
+        "totalPieces": 8, "total": 504
+      }
+    },
+    {
+      "name": "SEK, basket scope: 24 pieces over two products, 20 % on every line",
+      "currency": "SEK", "scope": "basket", "tiers": "default",
+      "lines": [
+        { "key": "v1", "group": "p1", "quantity": 10, "listPrice": 70 },
+        { "key": "v2", "group": "p1", "quantity": 6, "listPrice": 75 },
+        { "key": "v3", "group": "p2", "quantity": 8, "listPrice": 129 }
+      ],
+      "expected": {
+        "lines": [
+          { "key": "v1", "listPrice": 70, "pieces": 24, "tierIndex": 2, "pct": 20, "label": "24-71", "unitPrice": 56, "lineTotal": 560 },
+          { "key": "v2", "listPrice": 75, "pieces": 24, "tierIndex": 2, "pct": 20, "label": "24-71", "unitPrice": 60, "lineTotal": 360 },
+          { "key": "v3", "listPrice": 129, "pieces": 24, "tierIndex": 2, "pct": 20, "label": "24-71", "unitPrice": 104, "lineTotal": 832 }
+        ],
+        "totalPieces": 24, "total": 1752
+      }
+    },
+    {
+      "name": "SEK, model scope: the same lines, each product counts alone (16 and 8 pieces, 10 %)",
+      "currency": "SEK", "scope": "model", "tiers": "default",
+      "lines": [
+        { "key": "v1", "group": "p1", "quantity": 10, "listPrice": 70 },
+        { "key": "v2", "group": "p1", "quantity": 6, "listPrice": 75 },
+        { "key": "v3", "group": "p2", "quantity": 8, "listPrice": 129 }
+      ],
+      "expected": {
+        "lines": [
+          { "key": "v1", "listPrice": 70, "pieces": 16, "tierIndex": 1, "pct": 10, "label": "8-23", "unitPrice": 63, "lineTotal": 630 },
+          { "key": "v2", "listPrice": 75, "pieces": 16, "tierIndex": 1, "pct": 10, "label": "8-23", "unitPrice": 68, "lineTotal": 408 },
+          { "key": "v3", "listPrice": 129, "pieces": 8, "tierIndex": 1, "pct": 10, "label": "8-23", "unitPrice": 117, "lineTotal": 936 }
+        ],
+        "totalPieces": 24, "total": 1974
+      }
+    },
+    {
+      "name": "SEK, 72 pieces: 25 %, 52.5 rounds up to 53",
+      "currency": "SEK", "scope": "basket", "tiers": "default",
+      "lines": [{ "key": "v1", "group": "p1", "quantity": 72, "listPrice": 70 }],
+      "expected": {
+        "lines": [{ "key": "v1", "listPrice": 70, "pieces": 72, "tierIndex": 3, "pct": 25, "label": "72-143", "unitPrice": 53, "lineTotal": 3816 }],
+        "totalPieces": 72, "total": 3816
+      }
+    },
+    {
+      "name": "SEK, 144 pieces: open band, 30 %, 70 -> 49",
+      "currency": "SEK", "scope": "basket", "tiers": "default",
+      "lines": [{ "key": "v1", "group": "p1", "quantity": 144, "listPrice": 70 }],
+      "expected": {
+        "lines": [{ "key": "v1", "listPrice": 70, "pieces": 144, "tierIndex": 4, "pct": 30, "label": "144+", "unitPrice": 49, "lineTotal": 7056 }],
+        "totalPieces": 144, "total": 7056
+      }
+    },
+    {
+      "name": "EUR, 6.00 at 20 % is exactly 4.80 (a float formula gives 4.85)",
+      "currency": "EUR", "scope": "basket", "tiers": "default",
+      "lines": [{ "key": "v1", "group": "p1", "quantity": 24, "listPrice": 6 }],
+      "expected": {
+        "lines": [{ "key": "v1", "listPrice": 6, "pieces": 24, "tierIndex": 2, "pct": 20, "label": "24-71", "unitPrice": 4.8, "lineTotal": 115.2 }],
+        "totalPieces": 24, "total": 115.2
+      }
+    },
+    {
+      "name": "EUR, step 0.05: 7.85 at 10 % = 7.065 -> 7.10",
+      "currency": "EUR", "scope": "basket", "tiers": "default",
+      "lines": [{ "key": "v1", "group": "p1", "quantity": 8, "listPrice": 7.85 }],
+      "expected": {
+        "lines": [{ "key": "v1", "listPrice": 7.85, "pieces": 8, "tierIndex": 1, "pct": 10, "label": "8-23", "unitPrice": 7.1, "lineTotal": 56.8 }],
+        "totalPieces": 8, "total": 56.8
+      }
+    },
+    {
+      "name": "EUR, 12.37 at 30 % = 8.659 -> 8.70",
+      "currency": "EUR", "scope": "basket", "tiers": "default",
+      "lines": [{ "key": "v1", "group": "p1", "quantity": 144, "listPrice": 12.37 }],
+      "expected": {
+        "lines": [{ "key": "v1", "listPrice": 12.37, "pieces": 144, "tierIndex": 4, "pct": 30, "label": "144+", "unitPrice": 8.7, "lineTotal": 1252.8 }],
+        "totalPieces": 144, "total": 1252.8
+      }
+    },
+    {
+      "name": "EUR, 0 % never rounds a price up to the step: 7.99 stays 7.99",
+      "currency": "EUR", "scope": "basket", "tiers": "default",
+      "lines": [{ "key": "v1", "group": "p1", "quantity": 3, "listPrice": 7.99 }],
+      "expected": {
+        "lines": [{ "key": "v1", "listPrice": 7.99, "pieces": 3, "tierIndex": 0, "pct": 0, "label": "1-7", "unitPrice": 7.99, "lineTotal": 23.97 }],
+        "totalPieces": 3, "total": 23.97
+      }
+    },
+    {
+      "name": "SEK, the cap: 69.50 at 0.5 % would round up to 70, stays 69.50",
+      "currency": "SEK", "scope": "basket", "tiers": "half_percent",
+      "lines": [{ "key": "v1", "group": "p1", "quantity": 10, "listPrice": 69.5 }],
+      "expected": {
+        "lines": [{ "key": "v1", "listPrice": 69.5, "pieces": 10, "tierIndex": 1, "pct": 0.5, "label": "10+", "unitPrice": 69.5, "lineTotal": 695 }],
+        "totalPieces": 10, "total": 695
+      }
+    },
+    {
+      "name": "SEK, a zero-price line counts pieces and totals 0",
+      "currency": "SEK", "scope": "basket", "tiers": "default",
+      "lines": [
+        { "key": "v1", "group": "p1", "quantity": 10, "listPrice": 0 },
+        { "key": "v2", "group": "p1", "quantity": 14, "listPrice": 70 }
+      ],
+      "expected": {
+        "lines": [
+          { "key": "v1", "listPrice": 0, "pieces": 24, "tierIndex": 2, "pct": 20, "label": "24-71", "unitPrice": 0, "lineTotal": 0 },
+          { "key": "v2", "listPrice": 70, "pieces": 24, "tierIndex": 2, "pct": 20, "label": "24-71", "unitPrice": 56, "lineTotal": 784 }
+        ],
+        "totalPieces": 24, "total": 784
+      }
+    },
+    {
+      "name": "SEK, no tiers: the listed price, no band",
+      "currency": "SEK", "scope": "basket", "tiers": "none",
+      "lines": [
+        { "key": "v1", "group": "p1", "quantity": 100, "listPrice": 70 },
+        { "key": "v2", "group": "p2", "quantity": 50, "listPrice": 112.5 }
+      ],
+      "expected": {
+        "lines": [
+          { "key": "v1", "listPrice": 70, "pieces": 150, "tierIndex": -1, "pct": 0, "label": null, "unitPrice": 70, "lineTotal": 7000 },
+          { "key": "v2", "listPrice": 112.5, "pieces": 150, "tierIndex": -1, "pct": 0, "label": null, "unitPrice": 112.5, "lineTotal": 5625 }
+        ],
+        "totalPieces": 150, "total": 12625
+      }
+    },
+    {
+      "name": "JPY, no decimals: 1555 at 25 % = 1166.25 -> 1167",
+      "currency": "JPY", "scope": "basket", "tiers": "default",
+      "lines": [{ "key": "v1", "group": "p1", "quantity": 72, "listPrice": 1555 }],
+      "expected": {
+        "lines": [{ "key": "v1", "listPrice": 1555, "pieces": 72, "tierIndex": 3, "pct": 25, "label": "72-143", "unitPrice": 1167, "lineTotal": 84024 }],
+        "totalPieces": 72, "total": 84024
+      }
+    },
+    {
+      "name": "USD, step 0.01: 9.99 at 10 % = 8.991 -> 9.00",
+      "currency": "USD", "scope": "basket", "tiers": "default",
+      "lines": [{ "key": "v1", "group": "p1", "quantity": 8, "listPrice": 9.99 }],
+      "expected": {
+        "lines": [{ "key": "v1", "listPrice": 9.99, "pieces": 8, "tierIndex": 1, "pct": 10, "label": "8-23", "unitPrice": 9, "lineTotal": 72 }],
+        "totalPieces": 8, "total": 72
+      }
+    },
+    {
+      "name": "SEK, a float listed price is rounded to the currency first: 69.17000001 -> 69.17 -> 63",
+      "currency": "SEK", "scope": "basket", "tiers": "default",
+      "lines": [{ "key": "v1", "group": "p1", "quantity": 8, "listPrice": 69.17000001 }],
+      "expected": {
+        "lines": [{ "key": "v1", "listPrice": 69.17, "pieces": 8, "tierIndex": 1, "pct": 10, "label": "8-23", "unitPrice": 63, "lineTotal": 504 }],
+        "totalPieces": 8, "total": 504
+      }
+    },
+    {
+      "name": "product page, basket scope: 4 typed pieces plus 20 already in the basket reach 20 %",
+      "currency": "SEK", "scope": "basket", "tiers": "default",
+      "otherPieces": { "total": 20 },
+      "lines": [{ "key": "v1", "group": "p1", "quantity": 4, "listPrice": 70 }],
+      "expected": {
+        "lines": [{ "key": "v1", "listPrice": 70, "pieces": 24, "tierIndex": 2, "pct": 20, "label": "24-71", "unitPrice": 56, "lineTotal": 224 }],
+        "totalPieces": 4, "total": 224
+      }
+    },
+    {
+      "name": "product page, model scope: only the basket pieces of the same product count",
+      "currency": "SEK", "scope": "model", "tiers": "default",
+      "otherPieces": { "total": 50, "byGroup": { "p1": 4 } },
+      "lines": [
+        { "key": "v1", "group": "p1", "quantity": 4, "listPrice": 70 },
+        { "key": "v2", "group": "p2", "quantity": 3, "listPrice": 100 }
+      ],
+      "expected": {
+        "lines": [
+          { "key": "v1", "listPrice": 70, "pieces": 8, "tierIndex": 1, "pct": 10, "label": "8-23", "unitPrice": 63, "lineTotal": 252 },
+          { "key": "v2", "listPrice": 100, "pieces": 3, "tierIndex": 0, "pct": 0, "label": "1-7", "unitPrice": 100, "lineTotal": 300 }
+        ],
+        "totalPieces": 7, "total": 552
+      }
+    }
+  ]
+}
