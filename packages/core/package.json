@@ -61,6 +61,11 @@
       "import": "./dist/esm/slug/index.js",
       "require": "./dist/cjs/slug/index.js"
     },
+    "./supplier-price": {
+      "types": "./dist/types/supplier-price/index.d.ts",
+      "import": "./dist/esm/supplier-price/index.js",
+      "require": "./dist/cjs/supplier-price/index.js"
+    },
     "./fixtures/*": "./fixtures/*",
     "./tools/*": "./tools/*",
     "./package.json": "./package.json"
